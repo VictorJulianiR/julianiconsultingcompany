@@ -72,7 +72,7 @@
     try { event = JSON.parse(data); } catch { return; }
     if (event.type === "session.started" && !call.started) {
       call.started = true;
-      display("ativa", "Microfone ligado. Fale com a IA da JCC como se fosse cliente da oficina.");
+      display("ativa", "Microfone ligado. Faça uma pergunta que seus clientes costumam fazer.");
     } else if (event.type === "session.closed") {
       release(call, "Conversa encerrada. Para continuar, escolha Falar com Victor.");
     } else if (event.type === "error") {
