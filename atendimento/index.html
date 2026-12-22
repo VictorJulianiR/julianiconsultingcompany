@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d19">
+  <title>Atendimento por IA para oficinas | JCC</title>
+  <meta name="description" content="Teste como a IA da Juliani Consulting Company pode atender sua oficina depois do expediente e preparar os pedidos de retorno.">
+  <style>
+    *{box-sizing:border-box}
+    :root{color-scheme:dark;--sky:#8bc7ff;--line:#304058;--paper:#f6f8fc;--dim:#c3cee0}
+    body{margin:0;background:#080d19;color:var(--paper);font:1.08rem/1.55 "Segoe UI",Arial,sans-serif}
+    main,header,footer{width:min(90%,1210px);margin:auto}
+    header,footer,.actions,.switches{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+    header,footer{justify-content:space-between;padding:1.35rem 0}
+    header,.intro,.details{border-bottom:1px solid var(--line)}
+    a{color:var(--sky);text-underline-offset:.25em}
+    .logo{font:bold 2.15rem/1 Arial,sans-serif;letter-spacing:-.09em;color:white;text-decoration:none}
+    .logo span{color:var(--sky)}
+    .intro,.details{display:grid;grid-template-columns:1.03fr 1fr;gap:7%;padding:clamp(2.5rem,6vw,6.2rem) 0;align-items:center}
+    h1,h2,h3,p{margin:0}
+    h1{font-size:clamp(2.55rem,5.5vw,5.05rem);letter-spacing:-.063em;line-height:1.02;margin:.28em 0}
+    h2{font-size:clamp(1.65rem,3vw,2.45rem);letter-spacing:-.045em;line-height:1.14;margin-bottom:1.1rem}
+    p,summary{color:var(--dim)}
+    p+p,.actions,details{margin-top:1.15rem}
+    .label,.role{color:var(--sky);font:bold .79rem/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em}
+    button,.primary{font:600 1rem/1.35 "Segoe UI",Arial,sans-serif;border:1px solid var(--line);border-radius:.55rem;background:none;color:var(--paper);padding:.8rem 1rem;cursor:pointer;text-decoration:none}
+    .primary,button[aria-pressed=true]{color:#051228;background:var(--sky);border-color:var(--sky)}
+    button:disabled{color:#b9c6da;background:#1d293d;cursor:default;border-color:#364762}
+    button:enabled:hover,.primary:hover{border-color:white}
+    :focus-visible{outline:3px solid #ffc574;outline-offset:4px}
+    small,#voz-status,details,footer{font-size:.92rem;color:var(--dim)}
+    #voz-status{margin-top:1rem}
+    .demo{background:linear-gradient(145deg,#12294b,#0d1729 70%);border:1px solid #2d476c;border-radius:1.25rem;padding:clamp(1.3rem,3.2vw,3.1rem)}
+    .switches{gap:.45rem;margin:1rem 0 1.6rem}
+    .switches button{font-size:.95rem;padding:.65rem .85rem}
+    .role{display:block;margin-bottom:.4rem}
+    blockquote{margin:0 0 1.3rem;font-size:1.24rem}
+    #resumo{border-top:1px solid #47618a;padding-top:1.25rem}
+    .details{align-items:start}
+    .details p{max-width:54ch}
+    summary{cursor:pointer;text-decoration:underline;text-underline-offset:.25em}
+    details p{margin-top:.6rem}
+    @media(max-width:850px){.intro,.details{grid-template-columns:1fr;gap:2.1rem}h1{max-width:16ch}.intro{padding-top:2rem}}
+  </style>
+</head>
+<body>
+  <header>
+    <span class="logo"><span>J</span>CC</span>
+    <a href="#projeto">Como funciona</a>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="titulo">
+      <div>
+        <p class="label">Juliani Consulting Company</p>
+        <h1 id="titulo">Quem atende quando sua oficina fecha?</h1>
+        <p>Faça o papel de um cliente. Peça uma revisão e veja como a IA da JCC prepararia o pedido para a sua equipe responder pela manhã.</p>
+        <div class="actions">
+          <button id="voz-iniciar" type="button" disabled>Testar a recepção por voz</button>
+          <button id="voz-parar" type="button" hidden>Encerrar</button>
+          <a href="https://wa.me/5521999913363?text=Quero%20falar%20com%20Victor%20sobre%20a%20recep%C3%A7%C3%A3o%20da%20minha%20oficina">Falar com Victor</a>
+        </div>
+        <p id="voz-status" role="status" aria-live="polite">A simulação em texto está disponível nesta página.</p>
+        <p><small>Use dados fictícios. Ao iniciar a voz, você permite que a OpenAI processe o áudio por até 90 segundos de demonstração. Nenhum serviço será agendado.</small></p>
+      </div>
+      <section class="demo" aria-labelledby="texto">
+        <h2 id="texto">Teste por texto</h2>
+        <p>Escolha um pedido para ver a resposta.</p>
+        <div class="switches" role="group" aria-label="Pedidos simulados">
+          <button type="button" aria-pressed="true">Troca de óleo</button>
+          <button type="button" aria-pressed="false">Revisão</button>
+          <button type="button" aria-pressed="false">Barulho</button>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <blockquote><span class="role">Cliente</span><span id="pedido">Dá pra trocar o óleo amanhã cedo?</span></blockquote>
+          <blockquote><span class="role">IA da JCC</span><span id="pergunta">A equipe confirma o horário de manhã. Qual é o modelo do carro?</span></blockquote>
+          <blockquote><span class="role">Cliente</span><span id="detalhe">É um Onix 2021.</span></blockquote>
+          <p id="resumo"><span class="role">Pedido para a equipe</span><span id="retorno">Onix 2021, troca de óleo. Verificar vaga de manhã e retornar ao cliente.</span></p>
+        </div>
+      </section>
+    </section>
+    <section id="projeto" class="details">
+      <div>
+        <h2>O que a equipe recebe?</h2>
+        <p>Uma lista com o serviço solicitado, os dados do veículo que o cliente informou e a melhor hora para retornar. O orçamento e a confirmação de horário ficam com a oficina.</p>
+        <p>A JCC configura a voz, as perguntas e o encaminhamento para uma pessoa da sua equipe. O primeiro passo é escolher um tipo de pedido que hoje fica sem resposta.</p>
+      </div>
+      <div>
+        <h2>Vale a pena para a sua oficina?</h2>
+        <p>Em 15 minutos, Victor calcula com você quantos serviços extras cobririam o custo. Traga uma estimativa de pedidos fora de hora e de quanto sobra por serviço.</p>
+        <div class="actions"><a class="primary" href="https://wa.me/5521999913363?text=Quero%20a%20demonstra%C3%A7%C3%A3o%20da%20JCC%20e%20autorizo%20o%20atendimento%20por%20WhatsApp">Pedir uma demonstração no WhatsApp</a></div>
+        <details><summary>Privacidade e contato</summary>
+          <p>Os exemplos de texto rodam no seu navegador. A JCC não salva gravações neste protótipo. Na voz, a OpenAI processa sua fala para responder, conforme suas <a href="https://developers.openai.com/api/docs/guides/your-data">regras de retenção de dados</a>. Você pode encerrar o teste a qualquer momento.</p>
+          <p>O WhatsApp abre com uma mensagem que você pode editar. Ao enviá-la, a Juliani Consulting Company recebe o seu número e o pedido para responder por esse canal. Para interromper o contato, escreva SAIR. Para tratar dos seus dados, <a href="https://wa.me/5521999913363">fale com Victor</a>.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer><span>Juliani Consulting Company</span><a id="institucional" href="/">Site institucional</a></footer>
+  <script>
+    if (["localhost","127.0.0.1",""].includes(location.hostname)) document.getElementById("institucional").hidden = true
+    const campos = ["pedido","pergunta","detalhe","retorno"].map(id => document.getElementById(id))
+    const exemplos = [
+      campos.map(c => c.textContent),
+      ["Queria fazer a revisão do meu Polo.","Você lembra a quilometragem dele?","Tá com uns 60 mil.","Polo com cerca de 60 mil km. Retornar para combinar a revisão e confirmar o orçamento."],
+      ["Meu carro está fazendo um barulho estranho.","Quando você percebe esse barulho?","Quando viro o volante.","Cliente relata barulho ao virar o volante. Retornar para combinar uma avaliação com a equipe."]
+    ]
+    const botoes = document.querySelectorAll(".switches button")
+    botoes.forEach((botao,i) => botao.addEventListener("click",() => {
+      botoes.forEach(b => b.setAttribute("aria-pressed",String(b === botao)))
+      campos.forEach((c,j) => c.textContent = exemplos[i][j])
+    }))
+  </script>
+  <script type="module" src="/atendimento/voz.js"></script>
+</body>
+</html>
