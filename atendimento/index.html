@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#080d19">
-  <title>Atendimento por IA para oficinas | JCC</title>
-  <meta name="description" content="Teste como a IA da Juliani Consulting Company pode atender sua oficina depois do expediente e preparar os pedidos de retorno.">
+  <title>Consultoria e implementação para negócios locais | JCC</title>
+  <meta name="description" content="A JCC conecta site, WhatsApp e sistemas de gestão para que sua equipe responda mais rápido e acompanhe cada pedido.">
   <style>
     *{box-sizing:border-box}
     :root{color-scheme:dark;--sky:#8bc7ff;--line:#304058;--paper:#f6f8fc;--dim:#c3cee0}
@@ -53,41 +53,44 @@
     <section class="intro" aria-labelledby="titulo">
       <div>
         <p class="label">Juliani Consulting Company</p>
-        <h1 id="titulo">Quem atende quando sua oficina fecha?</h1>
-        <p>Faça o papel de um cliente. Peça uma revisão e veja como a IA da JCC prepararia o pedido para a sua equipe responder pela manhã.</p>
+        <h1 id="titulo">O que acontece depois do WhatsApp?</h1>
+        <p>Seu cliente pede um orçamento. Quem confere os itens, atualiza o sistema e lembra de responder? A JCC conecta essas etapas às ferramentas que a sua equipe já usa.</p>
         <div class="actions">
-          <button id="voz-iniciar" type="button" disabled>Testar a recepção por voz</button>
+          <button id="voz-iniciar" type="button" disabled>Testar a IA por voz</button>
           <button id="voz-parar" type="button" hidden>Encerrar</button>
-          <a href="https://wa.me/5521999913363?text=Quero%20falar%20com%20Victor%20sobre%20a%20recep%C3%A7%C3%A3o%20da%20minha%20oficina">Falar com Victor</a>
+          <a href="https://wa.me/5521999913363?text=Quero%20falar%20com%20Victor%20sobre%20os%20processos%20da%20minha%20empresa">Falar com Victor</a>
         </div>
         <p id="voz-status" role="status" aria-live="polite">A simulação em texto está disponível nesta página.</p>
         <p><small>Use dados fictícios. Ao iniciar a voz, você permite que a OpenAI processe o áudio por até 90 segundos de demonstração. Nenhum serviço será agendado.</small></p>
       </div>
       <section class="demo" aria-labelledby="texto">
-        <h2 id="texto">Teste por texto</h2>
-        <p>Escolha um pedido para ver a resposta.</p>
+        <h2 id="texto">Como a IA responderia?</h2>
+        <p>Escolha um negócio e acompanhe o pedido.</p>
         <div class="switches" role="group" aria-label="Pedidos simulados">
-          <button type="button" aria-pressed="true">Troca de óleo</button>
-          <button type="button" aria-pressed="false">Revisão</button>
-          <button type="button" aria-pressed="false">Barulho</button>
+          <button type="button" aria-pressed="true">Papelaria</button>
+          <button type="button" aria-pressed="false">Pet shop</button>
+          <button type="button" aria-pressed="false">Mercadinho</button>
+          <button type="button" aria-pressed="false">Consultório médico</button>
+          <button type="button" aria-pressed="false">Psicologia</button>
         </div>
         <div aria-live="polite" aria-atomic="true">
-          <blockquote><span class="role">Cliente</span><span id="pedido">Dá pra trocar o óleo amanhã cedo?</span></blockquote>
-          <blockquote><span class="role">IA da JCC</span><span id="pergunta">A equipe confirma o horário de manhã. Qual é o modelo do carro?</span></blockquote>
-          <blockquote><span class="role">Cliente</span><span id="detalhe">É um Onix 2021.</span></blockquote>
-          <p id="resumo"><span class="role">Pedido para a equipe</span><span id="retorno">Onix 2021, troca de óleo. Verificar vaga de manhã e retornar ao cliente.</span></p>
+          <blockquote><span class="role">Cliente</span><span id="pedido">Posso mandar a lista de material pra vocês?</span></blockquote>
+          <blockquote><span class="role">IA da JCC</span><span id="pergunta">Pode. Você quer o preço da lista inteira ou só do que falta?</span></blockquote>
+          <blockquote><span class="role">Cliente</span><span id="detalhe">Da lista inteira. Vou buscar aí.</span></blockquote>
+          <p id="resumo"><span class="role">Pedido para a equipe</span><span id="retorno">Cotar a lista toda para retirada. Conferir estoque antes de enviar o orçamento.</span></p>
         </div>
       </section>
     </section>
     <section id="projeto" class="details">
       <div>
-        <h2>O que a equipe recebe?</h2>
-        <p>Uma lista com o serviço solicitado, os dados do veículo que o cliente informou e a melhor hora para retornar. O orçamento e a confirmação de horário ficam com a oficina.</p>
-        <p>A JCC configura a voz, as perguntas e o encaminhamento para uma pessoa da sua equipe. O primeiro passo é escolher um tipo de pedido que hoje fica sem resposta.</p>
+        <h2>Seu WhatsApp já tem automação?</h2>
+        <p>Vamos ver o que ainda depende de alguém copiando dados de uma tela para outra. Podemos ligar o site ao WhatsApp, integrar a agenda ou configurar um CRM para organizar os retornos.</p>
+        <p>Quando o cliente pedir uma pessoa, a equipe recebe o resumo e continua de onde ele parou. Se o sistema atual já faz parte do trabalho, aproveitamos essa parte.</p>
       </div>
       <div>
-        <h2>Vale a pena para a sua oficina?</h2>
-        <p>Em 15 minutos, Victor calcula com você quantos serviços extras cobririam o custo. Traga uma estimativa de pedidos fora de hora e de quanto sobra por serviço.</p>
+        <h2>Por onde começar?</h2>
+        <p>Em uma conversa gratuita de 15 minutos, conte ao Victor onde um pedido costuma parar. A JCC propõe uma primeira melhoria e combina com você como medir o resultado.</p>
+        <p>Você escolhe o que contratar. Cada etapa tem orçamento próprio, do diagnóstico ao desenvolvimento de um sistema sob medida.</p>
         <div class="actions"><a class="primary" href="https://wa.me/5521999913363?text=Quero%20a%20demonstra%C3%A7%C3%A3o%20da%20JCC%20e%20autorizo%20o%20atendimento%20por%20WhatsApp">Pedir uma demonstração no WhatsApp</a></div>
         <details><summary>Privacidade e contato</summary>
           <p>Os exemplos de texto rodam no seu navegador. A JCC não salva gravações neste protótipo. Na voz, a OpenAI processa sua fala para responder, conforme suas <a href="https://developers.openai.com/api/docs/guides/your-data">regras de retenção de dados</a>. Você pode encerrar o teste a qualquer momento.</p>
@@ -102,8 +105,10 @@
     const campos = ["pedido","pergunta","detalhe","retorno"].map(id => document.getElementById(id))
     const exemplos = [
       campos.map(c => c.textContent),
-      ["Queria fazer a revisão do meu Polo.","Você lembra a quilometragem dele?","Tá com uns 60 mil.","Polo com cerca de 60 mil km. Retornar para combinar a revisão e confirmar o orçamento."],
-      ["Meu carro está fazendo um barulho estranho.","Quando você percebe esse barulho?","Quando viro o volante.","Cliente relata barulho ao virar o volante. Retornar para combinar uma avaliação com a equipe."]
+      ["Dá pra mudar o banho do meu cachorro?","Qual dia fica melhor pra você?","Sexta à tarde.","Verificar vagas para sexta à tarde. Manter a reserva atual até o cliente confirmar a mudança."],
+      ["Quero pedir dois pacotes de café.","É para entrega ou retirada?","Retiro no fim da tarde.","Conferir marca e estoque antes de confirmar a retirada de dois pacotes de café."],
+      ["Tem consulta na próxima semana?","Prefere de manhã ou à tarde?","Depois do almoço.","Recepção deve consultar a agenda da tarde e oferecer um horário. Nenhuma consulta foi marcada."],
+      ["Queria saber os horários de atendimento.","Prefere que a recepção responda por texto ou por ligação?","Por texto, por favor.","Encaminhar o pedido de horários à recepção. Responder por texto, sem solicitar informações clínicas."]
     ]
     const botoes = document.querySelectorAll(".switches button")
     botoes.forEach((botao,i) => botao.addEventListener("click",() => {
